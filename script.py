@@ -27,8 +27,20 @@ class ExternalPaymentService_Malkier:
         print("Processing payment")
         print(f"Amount: {amount} {currency}")
 
+class ExternalPaymentServiceAdapter(ITarget):
+    def __init__(self, adaptee: ExternalPaymentService):
+        self.adaptee = adaptee
+    def process_payment(self, amount: float, currency: str):
+        data = {
+            "total": amount,
+            "currency_code": currency
+        }
+        self.adaptee.make_payment(data)
+
+
 if __name__ == '__main__':
     stripe = StripePaymentService()
-    external = ExternalPaymentService()
+    external1 = ExternalPaymentService()
     external2 = ExternalPaymentService_Malkier()
-    Client.make_payment(external)
+    adapter1 = ExternalPaymentServiceAdapter(external1)
+    Client.make_payment(adapter1)
