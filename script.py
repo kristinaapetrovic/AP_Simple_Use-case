@@ -37,10 +37,16 @@ class ExternalPaymentServiceAdapter(ITarget):
         }
         self.adaptee.make_payment(data)
 
+class MalkierPaymentServiceAdapter(ITarget):
+    def __init__(self, adaptee: ExternalPaymentService_Malkier):
+        self.adaptee = adaptee
+    def process_payment(self, amount: float, currency: str):
+        self.adaptee.create_payment(str(amount), currency)
 
 if __name__ == '__main__':
     stripe = StripePaymentService()
     external1 = ExternalPaymentService()
     external2 = ExternalPaymentService_Malkier()
     adapter1 = ExternalPaymentServiceAdapter(external1)
-    Client.make_payment(adapter1)
+    adapter2 = MalkierPaymentServiceAdapter(external2)
+    Client.make_payment(adapter2)
