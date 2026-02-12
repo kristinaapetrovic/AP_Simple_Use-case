@@ -16,6 +16,11 @@ class Client:
     def make_payment(service:ITarget):
         service.process_payment(amount=100, currency="USD")
 
+class ExternalPaymentService:
+    def make_payment(self, data: dict):
+        print("Processing payment")
+        print(f"Amount: {data['total']}")
+        print(f"Currency: {data['currency_code']}")
 
 if __name__ == '__main__':
     stripe = StripePaymentService()
