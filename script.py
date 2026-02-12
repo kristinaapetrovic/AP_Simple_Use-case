@@ -22,7 +22,13 @@ class ExternalPaymentService:
         print(f"Amount: {data['total']}")
         print(f"Currency: {data['currency_code']}")
 
+class ExternalPaymentService_Malkier:
+    def create_payment(self, amount: str, currency: str):
+        print("Processing payment")
+        print(f"Amount: {amount} {currency}")
+
 if __name__ == '__main__':
     stripe = StripePaymentService()
     external = ExternalPaymentService()
+    external2 = ExternalPaymentService_Malkier()
     Client.make_payment(external)
