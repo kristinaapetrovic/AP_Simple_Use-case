@@ -24,4 +24,5 @@ class ExternalPaymentService:
 
 if __name__ == '__main__':
     stripe = StripePaymentService()
-    Client.make_payment(stripe)
+    external = ExternalPaymentService()
+    Client.make_payment(external)
